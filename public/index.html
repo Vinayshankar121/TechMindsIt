@@ -1,0 +1,1484 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Minds It | Digital Marketing & Internships</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --primary: #dc2626;
+    --primary-dark: #b91c1c;
+    --primary-light: #f87171;
+    --secondary: #000000;
+    --accent: #dc2626;
+    --accent2: #dc2626;
+    --success: #10b981;
+    --white: #ffffff;
+    --gradient: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    --gradient2: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    --gradient3: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+    --shadow: 0 10px 30px rgba(220, 38, 38, 0.15);
+    --shadow-hover: 0 20px 50px rgba(220, 38, 38, 0.25);
+}
+
+body{
+    background:#000000;
+    color:#ffffff;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 5%;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:#000000;
+    box-shadow:0 2px 15px rgba(255,255,255,0.1);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+    color:#ffffff;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.logo::before{
+    display:none;
+}
+
+.logo-img{
+    height:72px;
+    width:72px;
+    object-fit:contain;
+    display:inline-block;
+    vertical-align:middle;
+    flex-shrink:0;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+nav a{
+    text-decoration:none;
+    color:#ffffff;
+    font-weight:500;
+    font-size:14px;
+    transition:color 0.3s;
+}
+
+nav a:hover{
+    color:var(--primary);
+}
+
+nav a.btn-join{
+    background:var(--gradient);
+    padding:10px 22px;
+    border-radius:25px;
+    color:white;
+    font-weight:600;
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+
+nav a.btn-join:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--shadow);
+}
+
+.menu-toggle{
+    display:none;
+    font-size:24px;
+    color:#ffffff;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+    padding:120px 5% 60px;
+    min-height:100vh;
+    background: #000000;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    top:-100px;
+    right:-100px;
+    width:500px;
+    height:500px;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.15) 0%, transparent 70%);
+    border-radius:50%;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+    bottom:-150px;
+    left:-100px;
+    width:400px;
+    height:400px;
+    background: radial-gradient(circle, rgba(185, 28, 28, 0.1) 0%, transparent 70%);
+    border-radius:50%;
+    animation: pulse 4s ease-in-out infinite 2s;
+}
+
+@keyframes pulse{
+    0%, 100%{ transform: scale(1); opacity: 0.8; }
+    50%{ transform: scale(1.1); opacity: 1; }
+}
+
+.hero-text{
+    flex:1;
+    max-width:600px;
+    position:relative;
+    z-index:1;
+}
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:white;
+    padding:8px 16px;
+    border-radius:25px;
+    margin-bottom:20px;
+    font-size:13px;
+    color:var(--primary);
+    font-weight:600;
+    box-shadow:0 3px 15px rgba(37, 99, 235, 0.1);
+}
+
+.hero-text h1{
+    font-size:52px;
+    color:#ffffff;
+    margin-bottom:18px;
+    line-height:1.15;
+}
+
+.hero-text h1 span{
+    color:var(--primary);
+}
+
+.hero-text p{
+    color:#cccccc;
+    font-size:17px;
+    margin-bottom:28px;
+    line-height:1.7;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    padding:14px 30px;
+    background:var(--gradient);
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:15px;
+    text-decoration:none;
+    transition:all 0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-hover);
+}
+
+.btn-outline{
+    background:transparent;
+    border:2px solid var(--primary);
+    color:var(--primary);
+}
+
+.btn-outline:hover{
+    background:var(--primary);
+    color:white;
+}
+
+.hero-image{
+    flex:1;
+    text-align:center;
+    position:relative;
+    z-index:1;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:500px;
+    border-radius:25px;
+    box-shadow:0 25px 60px rgba(37, 99, 235, 0.2);
+}
+
+/* STATS */
+.stats-row{
+    display:flex;
+    justify-content:center;
+    gap:80px;
+    padding:40px 5%;
+    background:white;
+    border-bottom:1px solid #e2e8f0;
+}
+
+.stat-item{
+    text-align:center;
+}
+
+.stat-number{
+    font-size:42px;
+    font-weight:800;
+    color:var(--primary);
+    display:block;
+}
+
+.stat-label{
+    color:#64748b;
+    font-size:14px;
+    margin-top:5px;
+}
+
+/* RATINGS */
+.ratings-section{
+    background:linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    padding:25px 5%;
+    text-align:center;
+    border-bottom:1px solid #e2e8f0;
+}
+
+.rating-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:white;
+    padding:12px 28px;
+    border-radius:50px;
+    box-shadow:0 4px 15px rgba(245, 158, 11, 0.2);
+}
+
+.rating-stars{
+    font-size:20px;
+}
+
+.rating-text{
+    color:#92400e;
+    font-weight:600;
+    font-size:15px;
+}
+
+/* SECTIONS */
+section{
+    padding:70px 5%;
+}
+
+.section-header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-header h2{
+    font-size:38px;
+    color:var(--secondary);
+    margin-bottom:12px;
+}
+
+.section-header h2 span{
+    color:var(--primary);
+}
+
+.section-header p{
+    color:#64748b;
+    font-size:16px;
+    max-width:600px;
+    margin:0 auto;
+}
+
+/* SERVICES */
+.services-section {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
+    position: relative;
+}
+
+.services-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(180deg, #ffffff 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:35px;
+}
+
+.service-card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 8px 30px rgba(0,0,0,0.08);
+    transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border:1px solid #e2e8f0;
+    position: relative;
+}
+
+.service-card:hover{
+    transform:translateY(-15px) scale(1.02);
+    box-shadow:0 25px 60px rgba(37, 99, 235, 0.2);
+    border-color:var(--primary);
+}
+
+.service-image-wrap {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.service-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-image-wrap img {
+    transform: scale(1.15);
+}
+
+.service-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 50%, rgba(37, 99, 235, 0.3) 100%);
+}
+
+.service-card:hover .service-overlay {
+    background: linear-gradient(180deg, transparent 30%, rgba(37, 99, 235, 0.5) 100%);
+}
+
+.service-icon{
+    position: absolute;
+    bottom: -25px;
+    right: 20px;
+    width:55px;
+    height:55px;
+    background:linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    color: white;
+    box-shadow:0 5px 20px rgba(37, 99, 235, 0.4);
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.2) rotate(10deg);
+    box-shadow:0 8px 30px rgba(37, 99, 235, 0.5);
+}
+
+.service-content {
+    padding: 35px 25px;
+    position: relative;
+}
+
+.service-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 25px;
+    right: 25px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-content::before {
+    transform: scaleX(1);
+}
+
+.service-card h3{
+    color:var(--secondary);
+    font-size:22px;
+    margin-bottom:12px;
+    font-weight: 700;
+    transition: color 0.3s ease;
+    padding-top:10px;
+}
+
+.service-card:hover h3 {
+    color: var(--primary);
+}
+
+.service-card p{
+    color:#64748b;
+    font-size:15px;
+    line-height:1.7;
+    padding-bottom:10px;
+}
+
+/* WHY CHOOSE US */
+.why-choose{
+    background:linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+.why-choose .section-header h2,
+.why-choose .section-header p{
+    color:white;
+}
+
+.why-choose .section-header p{
+    color:rgba(255,255,255,0.7);
+}
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+}
+
+.why-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    transition:all 0.3s;
+}
+
+.why-card:hover{
+    background:rgba(255,255,255,0.1);
+    transform:translateY(-5px);
+}
+
+.why-icon{
+    width:70px;
+    height:70px;
+    background:var(--gradient);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 20px;
+    font-size:30px;
+    color:white;
+}
+
+.why-card h3{
+    color:white;
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.why-card p{
+    color:rgba(255,255,255,0.6);
+    font-size:14px;
+    line-height:1.5;
+}
+
+/* INTERNSHIPS */
+.internships{
+    background:white;
+}
+
+.internship-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:30px;
+}
+
+.internship-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 25px rgba(0,0,0,0.06);
+    transition:all 0.3s;
+    border:1px solid #e2e8f0;
+}
+
+.internship-card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow-hover);
+}
+
+.internship-img-wrap{
+    height:190px;
+    overflow:hidden;
+    position:relative;
+}
+
+.internship-img-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.4s;
+}
+
+.internship-card:hover .internship-img-wrap img{
+    transform:scale(1.1);
+}
+
+.internship-badge{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:var(--gradient);
+    color:white;
+    padding:5px 12px;
+    border-radius:15px;
+    font-size:11px;
+    font-weight:600;
+}
+
+.internship-content{
+    padding:25px;
+}
+
+.internship-content h3{
+    color:var(--secondary);
+    font-size:20px;
+    margin-bottom:8px;
+}
+
+.internship-content p{
+    color:#64748b;
+    font-size:14px;
+    margin-bottom:18px;
+    line-height:1.5;
+}
+
+.internship-content .btn{
+    width:100%;
+    padding:12px;
+    font-size:14px;
+}
+
+/* HIRING PARTNERS */
+.partners{
+    background:#f1f5f9;
+    padding:50px 5%;
+    text-align:center;
+}
+
+.partners h2{
+    color:var(--secondary);
+    margin-bottom:35px;
+    font-size:32px;
+}
+
+.partner-logos{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.partner-logo{
+    background:white;
+    padding:15px 30px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:16px;
+    color:var(--secondary);
+    box-shadow:0 3px 15px rgba(0,0,0,0.06);
+    transition:all 0.3s;
+}
+
+.partner-logo:hover{
+    transform:scale(1.08);
+    box-shadow:var(--shadow);
+}
+
+.partner-logo.wipro{ color:#007FFF; }
+.partner-logo.accenture{ color:#a100ff; }
+.partner-logo.tcs{ color:#ee2a23; }
+.partner-logo.infosys{ color:#ff6600; }
+.partner-logo.capgemini{ color:#00a676; }
+.partner-logo.techmahindra{ color:#007FFF; }
+.partner-logo.hcl{ color:#00539C; }
+.partner-logo.ibm{ color:#052FAD; }
+.partner-logo.deloitte{ color:#007996; }
+.partner-logo.amazon{ color:#FF9900; }
+.partner-logo.google{ color:#4285F4; }
+.partner-logo.microsoft{ color:#00A4EF; }
+
+/* TESTIMONIALS */
+.testimonials{
+    background:linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+}
+
+.testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:30px;
+}
+
+.testimonial-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 5px 25px rgba(0,0,0,0.06);
+    border:1px solid #e2e8f0;
+}
+
+.testimonial-card p{
+    color:#64748b;
+    font-size:14px;
+    line-height:1.7;
+    font-style:italic;
+    margin-bottom:20px;
+}
+
+.testimonial-author{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.testimonial-avatar{
+    width:50px;
+    height:50px;
+    background:var(--gradient);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:700;
+    font-size:18px;
+}
+
+.testimonial-info h4{
+    color:var(--secondary);
+    font-size:15px;
+}
+
+.testimonial-info span{
+    color:#64748b;
+    font-size:13px;
+}
+
+/* CTA */
+.cta-section{
+    padding:80px 5%;
+    text-align:center;
+    background:var(--gradient);
+}
+
+.cta-section h2{
+    font-size:36px;
+    color:white;
+    margin-bottom:15px;
+}
+
+.cta-section p{
+    color:rgba(255,255,255,0.9);
+    font-size:17px;
+    margin-bottom:30px;
+}
+
+.cta-section .btn{
+    background:white;
+    color:var(--primary);
+    padding:16px 40px;
+    font-size:16px;
+}
+
+.cta-section .btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+footer{
+    background:var(--secondary);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:25px;
+    font-size:14px;
+}
+
+/* CONTACT */
+.contact{
+    background:linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    padding:80px 5%;
+}
+
+.contact .section-header h2,
+.contact .section-header p{
+    color:white;
+}
+
+.contact .section-header p{
+    color:rgba(255,255,255,0.7);
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:25px;
+    max-width:1000px;
+    margin:0 auto;
+}
+
+.contact-card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:20px;
+    padding:35px 25px;
+    text-align:center;
+    transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position:relative;
+    overflow:hidden;
+}
+
+.contact-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:var(--gradient);
+    transform:scaleX(0);
+    transition:transform 0.4s ease;
+}
+
+.contact-card:hover{
+    background:rgba(255,255,255,0.12);
+    transform:translateY(-10px);
+    border-color:rgba(99, 102, 241, 0.5);
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+.contact-card:hover::before{
+    transform:scaleX(1);
+}
+
+.contact-icon{
+    width:70px;
+    height:70px;
+    background:linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 20px;
+    font-size:30px;
+    transition:transform 0.4s ease;
+}
+
+.contact-card:hover .contact-icon{
+    transform:scale(1.1) rotate(5deg);
+}
+
+.contact-card h3{
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.contact-card p{
+    color:rgba(255,255,255,0.75);
+    font-size:15px;
+    line-height:1.5;
+}
+
+.map-container{
+    max-width:1000px;
+    margin:40px auto 0;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-content{
+    background:white;
+    padding:35px;
+    width:90%;
+    max-width:420px;
+    border-radius:20px;
+    position:relative;
+    animation:slideUp 0.3s ease;
+}
+
+@keyframes slideUp{
+    from{ transform:translateY(30px); opacity:0; }
+    to{ transform:translateY(0); opacity:1; }
+}
+
+.modal-content h3{
+    color:var(--secondary);
+    margin-bottom:5px;
+}
+
+.modal-content p{
+    color:#64748b;
+    font-size:14px;
+    margin-bottom:22px;
+}
+
+.modal-close{
+    position:absolute;
+    top:15px;
+    right:18px;
+    font-size:26px;
+    cursor:pointer;
+    color:#94a3b8;
+}
+
+.modal-close:hover{
+    color:var(--secondary);
+}
+
+.form-group{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.form-group input{
+    width:100%;
+    padding:14px 16px;
+    border:2px solid #e2e8f0;
+    border-radius:10px;
+    font-size:14px;
+    transition:border-color 0.3s;
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:var(--primary);
+}
+
+.form-group label{
+    position:absolute;
+    left:16px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#94a3b8;
+    font-size:14px;
+    pointer-events:none;
+    transition:all 0.3s;
+}
+
+.form-group input:focus ~ label,
+.form-group input:valid ~ label{
+    top:0;
+    font-size:11px;
+    background:white;
+    padding:0 5px;
+    color:var(--primary);
+}
+
+.modal-content .btn{
+    width:100%;
+    margin-top:8px;
+}
+
+/* TOAST */
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:var(--gradient);
+    color:white;
+    padding:16px 28px;
+    border-radius:12px;
+    transform:translateX(150%);
+    transition:transform 0.3s;
+    z-index:3000;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.toast.show{
+    transform:translateX(0);
+}
+
+/* LOADING */
+.loading{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.loading.hidden{
+    display:none;
+}
+
+.loading-spinner{
+    width:45px;
+    height:45px;
+    border:4px solid #e2e8f0;
+    border-top-color:var(--primary);
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to{ transform:rotate(360deg); }
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    nav{
+        position:fixed;
+        top:0;
+        right:-100%;
+        background:#000000;
+        flex-direction:column;
+        width:260px;
+        height:100vh;
+        padding:80px 25px;
+        box-shadow:-5px 0 25px rgba(255,255,255,0.1);
+        transition:right 0.3s;
+    }
+
+    nav.active{
+        right:0;
+    }
+
+    .menu-toggle{
+        display:block;
+        z-index:1001;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        padding-top:100px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .hero-image{
+        order:-1;
+    }
+
+    .stats-row{
+        flex-wrap:wrap;
+        gap:30px;
+    }
+
+    .hero-text h1{
+        font-size:36px;
+    }
+}
+
+@media(max-width:500px){
+    .logo-img{
+        height:56px;
+        width:56px;
+    }
+
+    .hero-text h1{
+        font-size:28px;
+    }
+
+    .stats-row{
+        flex-direction:column;
+        gap:25px;
+    }
+
+    .section-header h2{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div class="loading" id="loading">
+<div class="loading-spinner"></div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+<a href="#" class="logo"><img src="techminds_logo.jpeg" alt="Tech Minds It Logo" class="logo-img"><span>Tech</span> Minds<span> IT</span></a>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="navMenu">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#why-choose">Why Us</a>
+<a href="#internships">Internships</a>
+<a href="#partners">Partners</a>
+<a href="#testimonials">Reviews</a>
+<a href="login.html?redirect=employees.html" style="color: #dc2626; font-weight: 600;">👤 Employees</a>
+<a href="#contact" class="btn-join">Join Now</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-text">
+<div class="hero-badge">
+⭐ Award Winning Company
+</div>
+<h1>Grow Your Business with <span>Digital Marketing</span></h1>
+<p>Transform your career with professional internship programs. Join 500+ students placed in top IT companies worldwide with our expert guidance.</p>
+<div class="hero-buttons">
+<a href="#internships" class="btn">Get Started →</a>
+<a href="#services" class="btn btn-outline">Our Services</a>
+</div>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=450&fit=crop" alt="Digital Marketing">
+</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+<div class="stat-item">
+<span class="stat-number">500+</span>
+<span class="stat-label">Students Placed</span>
+</div>
+<div class="stat-item">
+<span class="stat-number">50+</span>
+<span class="stat-label">Hiring Partners</span>
+</div>
+<div class="stat-item">
+<span class="stat-number">100+</span>
+<span class="stat-label">Projects Done</span>
+</div>
+<div class="stat-item">
+<span class="stat-number">5+</span>
+<span class="stat-label">Years Experience</span>
+</div>
+</div>
+
+<!-- RATINGS -->
+<div class="ratings-section">
+<div class="rating-badge">
+<span class="rating-stars">⭐⭐⭐⭐⭐</span>
+<span class="rating-text">4.9/5 Rating from 500+ Reviews</span>
+</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+<div class="section-header">
+<h2>Our <span>Services</span></h2>
+<p>Comprehensive digital solutions to grow your business</p>
+</div>
+
+<div class="services-grid">
+<div class="service-card">
+<div class="service-icon">🔍</div>
+<div class="service-content">
+<h3>SEO Services</h3>
+<p>Boost your search rankings and drive organic traffic with our proven SEO strategies that deliver real results.</p>
+</div>
+</div>
+
+<div class="service-card">
+<div class="service-icon">📱</div>
+<div class="service-content">
+<h3>Social Media Marketing</h3>
+<p>Build brand awareness and engage with your audience across all social media platforms.</p>
+</div>
+</div>
+
+<div class="service-card">
+<div class="service-icon">💰</div>
+<div class="service-content">
+<h3>Media Ads</h3>
+<p>Generate quality leads and sales through professionally managed PPC campaigns.</p>
+</div>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🌐</div>
+<div class="service-content">
+<h3>Web Development</h3>
+<p>Modern, responsive, and user-friendly websites that convert visitors to customers.</p>
+</div>
+</div>
+
+<div class="service-card">
+<div class="service-icon">📧</div>
+<div class="service-content">
+<h3>Email Marketing</h3>
+<p>Effective email campaigns that nurture leads and drive conversions.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-choose" id="why-choose">
+<div class="section-header">
+<h2>Why <span>Choose Us</span></h2>
+<p>We are committed to your success</p>
+</div>
+
+<div class="why-grid">
+<div class="why-card">
+<div class="why-icon">🎯</div>
+<h3>Expert Mentors</h3>
+<p>Learn from industry experts with 10+ years of experience</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">💼</div>
+<h3>Placement Support</h3>
+<p>100% placement assistance in top IT companies</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">🏆</div>
+<h3>Industry Recognized</h3>
+<p>Certificates recognized by companies worldwide</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">💻</div>
+<h3>Live Projects</h3>
+<p>Hands-on experience with real-world projects</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">📚</div>
+<h3>Updated Curriculum</h3>
+<p>Learn the latest technologies and trends</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">⏰</div>
+<h3>Flexible Learning</h3>
+<p>Online and offline classes available</p>
+</div>
+</div>
+</section>
+
+<!-- INTERNSHIPS -->
+<section class="internships" id="internships">
+<div class="section-header">
+<h2>Internship <span>Programs</span></h2>
+<p>Get practical experience with placement assistance</p>
+</div>
+
+<div class="internship-grid">
+<div class="internship-card">
+<div class="internship-img-wrap">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=200&fit=crop" alt="Web Development">
+<span class="internship-badge">Trending</span>
+</div>
+<div class="internship-content">
+<h3>🚀 Web Development</h3>
+<p>Learn HTML, CSS, JavaScript, React, Node.js with live projects</p>
+<button class="btn" onclick="openModal('Web Development', 1)">Apply Now</button>
+</div>
+</div>
+
+<div class="internship-card">
+<div class="internship-img-wrap">
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop" alt="Data Science">
+<span class="internship-badge">High Demand</span>
+</div>
+<div class="internship-content">
+<h3>🤖 Data Science & AI</h3>
+<p>Master Python, Machine Learning, AI, data visualization</p>
+<button class="btn" onclick="openModal('Data Science & AI', 2)">Apply Now</button>
+</div>
+</div>
+
+<div class="internship-card">
+<div class="internship-img-wrap">
+<img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=200&fit=crop" alt="Digital Marketing">
+</div>
+<div class="internship-content">
+<h3>📱 Digital Marketing</h3>
+<p>Master SEO, SEM, Social Media Marketing strategies</p>
+<button class="btn" onclick="openModal('Digital Marketing', 3)">Apply Now</button>
+</div>
+</div>
+
+<div class="internship-card">
+<div class="internship-img-wrap">
+<img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=200&fit=crop" alt="Java">
+</div>
+<div class="internship-content">
+<h3>☕ Java Development</h3>
+<p>Master Java, Spring Framework, enterprise apps</p>
+<button class="btn" onclick="openModal('Java Development', 4)">Apply Now</button>
+</div>
+</div>
+
+<div class="internship-card">
+<div class="internship-img-wrap">
+<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&h=200&fit=crop" alt="Python">
+<span class="internship-badge">Best Salary</span>
+</div>
+<div class="internship-content">
+<h3>🐍 Python Development</h3>
+<p>Learn Python, Django, Flask, automation</p>
+<button class="btn" onclick="openModal('Python Development', 5)">Apply Now</button>
+</div>
+</div>
+
+<div class="internship-card">
+<div class="internship-img-wrap">
+<img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=400&h=200&fit=crop" alt="Data Analyst">
+</div>
+<div class="internship-content">
+<h3>📊 Data Analyst</h3>
+<p>Learn SQL, Excel, Tableau, business intelligence</p>
+<button class="btn" onclick="openModal('Data Analyst', 6)">Apply Now</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HIRING PARTNERS -->
+<section class="partners" id="partners">
+<h2>Our Hiring Partners</h2>
+
+<div class="partner-logos">
+<div class="partner-logo wipro">WIPRO</div>
+<div class="partner-logo accenture">Accenture</div>
+<div class="partner-logo tcs">TCS</div>
+<div class="partner-logo capgemini">Capgemini</div>
+<div class="partner-logo infosys">Infosys</div>
+<div class="partner-logo techmahindra">Tech Mahindra</div>
+<div class="partner-logo hcl">HCL Technologies</div>
+<div class="partner-logo ibm">IBM</div>
+<div class="partner-logo deloitte">Deloitte</div>
+<div class="partner-logo amazon">Amazon</div>
+<div class="partner-logo google">Google</div>
+<div class="partner-logo microsoft">Microsoft</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+<div class="section-header">
+<h2>What Students <span>Say</span></h2>
+<p>Success stories from our alumni</p>
+</div>
+
+<div class="testimonial-grid">
+<div class="testimonial-card">
+<p>"Tech Minds It helped me land my dream job at Wipro. The mentors are amazing and the practical projects gave me confidence."</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">R</div>
+<div class="testimonial-info">
+<h4>Rakesh</h4>
+<span>Placed at Wipro</span>
+</div>
+</div>
+</div>
+
+<div class="testimonial-card">
+<p>"The Data Science program was fantastic. I learned Python, ML, and got placed at Accenture with a great package!"</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">P</div>
+<div class="testimonial-info">
+<h4>Sabeer</h4>
+<span>Placed at Accenture</span>
+</div>
+</div>
+</div>
+
+<div class="testimonial-card">
+<p>"Best decision I made! The hands-on projects and placement support helped me get placed at TCS with excellent salary."</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">M</div>
+<div class="testimonial-info">
+<h4>Narendra</h4>
+<span>Placed at TCS</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+<h2>Ready to Transform Your Career?</h2>
+<p>Join thousands of students who transformed their careers with Tech Minds It</p>
+<a href="#internships" class="btn">Explore Internships →</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact2">
+<div class="section-header">
+<h2>Contact <span>Us</span></h2>
+<p>We'd love to hear from you</p>
+</div>
+
+<div class="contact-container">
+<div class="contact-grid">
+<div class="contact-card">
+<div class="contact-icon">📍</div>
+<h3>Location</h3>
+<p>Andhra Pradesh, India</p>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon">📞</div>
+<h3>Phone</h3>
+<p>+91-7799828399</p>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon">📧</div>
+<h3>Email</h3>
+<p>info@techminds.com</p>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon">🌐</div>
+<h3>Website</h3>
+<p>www.techminds.com</p>
+</div>
+</div>
+
+<div class="map-container">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.189856915884!2d79.9585453153537!3d14.442372990808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4c5c5c5c5c5c5c%3A0x5c5c5c5c5c5c5c!2sNellore%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+width="100%" 
+height="400" 
+style="border:0;" 
+allowfullscreen="" 
+loading="lazy">
+</iframe>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Tech Minds It | All Rights Reserved</p>
+</footer>
+
+<!-- MODAL -->
+<div id="internshipModal" class="modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeModal()">×</span>
+<h3>Internship Application</h3>
+<p>Apply for <span id="modalInternshipTitle"></span></p>
+
+<form id="internshipForm" onsubmit="return submitInternship(event)">
+<input type="hidden" id="internshipId">
+<div class="form-group">
+<input type="text" id="appName" required>
+<label>Full Name</label>
+</div>
+<div class="form-group">
+<input type="email" id="appEmail" required>
+<label>Email Address</label>
+</div>
+<div class="form-group">
+<input type="tel" id="appPhone" required pattern="[0-9]{10,}">
+<label>Phone Number</label>
+</div>
+<button type="submit" class="btn">Submit Application</button>
+</form>
+</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+✅ <span id="toastMessage">Success!</span>
+</div>
+
+<!-- RATING POPUP -->
+<div id="ratingModal" class="modal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeRatingModal()">×</span>
+<h3>Rate Your Experience</h3>
+<p>How was your experience visiting our website?</p>
+<div class="rating-stars-popup" id="ratingStars">
+<span onclick="setRating(1)">⭐</span>
+<span onclick="setRating(2)">⭐</span>
+<span onclick="setRating(3)">⭐</span>
+<span onclick="setRating(4)">⭐</span>
+<span onclick="setRating(5)">⭐</span>
+</div>
+<p id="ratingText" style="text-align:center; margin:15px 0; font-weight:600; color:#2563eb;"></p>
+<button class="btn" onclick="submitRating()">Submit Rating</button>
+</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

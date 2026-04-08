@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary System - Quick Help</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            font-size: 36px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            margin-right: 10px;
+        }
+
+        .card-link:hover {
+            color: #764ba2;
+        }
+
+        .quick-actions {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .quick-actions h2 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .action-btn i {
+            font-size: 24px;
+        }
+
+        .features {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .features h2 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .feature-item i {
+            color: #10b981;
+            font-weight: bold;
+            margin-top: 3px;
+        }
+
+        .feature-item p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .docs-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .doc-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+
+        .doc-row:hover {
+            background: #f9f9f9;
+        }
+
+        .doc-row:last-child {
+            border-bottom: none;
+        }
+
+        .doc-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .doc-info p {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .doc-badge {
+            background: #f0f0f0;
+            color: #666;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .doc-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-link {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .view-link:hover {
+            background: #764ba2;
+        }
+
+        .category-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .info-box strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doc-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .doc-links {
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>💰 Salary Management System</h1>
+            <p>Attendance Tracking • Salary Calculations • Payslip Generation • Excel Export</p>
+            <span class="status-badge">✅ Production Ready</span>
+        </div>
+
+        <!-- INFO BOX -->
+        <div class="info-box">
+            <strong>🎉 Welcome!</strong> Your salary deduction system is ready to use. Start by opening the Employees page or reading the quick start guide below.
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="quick-actions">
+            <h2>
+                <i class="fas fa-rocket"></i> Quick Start
+            </h2>
+            <div class="actions-grid">
+                <a href="employees.html" class="action-btn" target="_blank">
+                    <i class="fas fa-user-tie"></i>
+                    Open System
+                </a>
+                <a href="QUICK_START.md" class="action-btn" onclick="viewMarkdown(event, 'QUICK_START.md')">
+                    <i class="fas fa-book"></i>
+                    Quick Guide
+                </a>
+                <a href="README.md" class="action-btn" onclick="viewMarkdown(event, 'README.md')">
+                    <i class="fas fa-file-alt"></i>
+                    Full Docs
+                </a>
+                <a href="IMPLEMENTATION.md" class="action-btn" onclick="viewMarkdown(event, 'IMPLEMENTATION.md')">
+                    <i class="fas fa-wrench"></i>
+                    Setup Guide
+                </a>
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="features">
+            <h2>
+                <i class="fas fa-star"></i> Key Features
+            </h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Attendance tracking with category (Present/Absent/Holiday)</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Weekend detection (Sat & Sun auto-excluded)</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Automatic salary deduction calculation</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Professional payslip generation & printing</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Multiple Excel export options</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Statistics dashboard & real-time metrics</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Edit & delete records</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Responsive design (works on all devices)</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>PostgreSQL database schema included</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Backend integration ready</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Sample employee data pre-loaded</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Professional UI/UX design</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOCUMENTATION -->
+        <div class="docs-container">
+            <div class="category-title">
+                <i class="fas fa-book"></i> Documentation
+            </div>
+            
+            <div class="doc-row">
+                <div class="doc-info">
+                    <h4>Delivery Summary</h4>
+                    <p>Project overview, status, and what's included</p>
+                </div>
+                <div class="doc-links">
+                    <span class="doc-badge">5 min read</span>
+                    <a href="DELIVERY_SUMMARY.md" class="view-link" onclick="viewMarkdown(event, 'DELIVERY_SUMMARY.md')">View</a>
+                </div>
+            </div>
+
+            <div class="doc-row">
+                <div class="doc-info">
+                    <h4>Quick Start Guide</h4>
+                    <p>Get started in 30 seconds with common tasks</p>
+                </div>
+                <div class="doc-links">
+                    <span class="doc-badge">10 min read</span>
+                    <a href="QUICK_START.md" class="view-link" onclick="viewMarkdown(event, 'QUICK_START.md')">View</a>
+                </div>
+            </div>
+
+            <div class="doc-row">
+                <div class="doc-info">
+                    <h4>Complete Documentation</h4>
+                    <p>Comprehensive guide with examples and formulas</p>
+                </div>
+                <div class="doc-links">
+                    <span class="doc-badge">20 min read</span>
+                    <a href="README.md" class="view-link" onclick="viewMarkdown(event, 'README.md')">View</a>
+                </div>
+            </div>
+
+            <div class="doc-row">
+                <div class="doc-info">
+                    <h4>Implementation Guide</h4>
+                    <p>Setup, integration, and customization details</p>
+                </div>
+                <div class="doc-links">
+                    <span class="doc-badge">30 min read</span>
+                    <a href="IMPLEMENTATION.md" class="view-link" onclick="viewMarkdown(event, 'IMPLEMENTATION.md')">View</a>
+                </div>
+            </div>
+
+            <div class="doc-row">
+                <div class="doc-info">
+                    <h4>Database Schema</h4>
+                    <p>PostgreSQL tables, views, and functions</p>
+                </div>
+                <div class="doc-links">
+                    <span class="doc-badge">SQL</span>
+                    <a href="database.sql" class="view-link" download>Download</a>
+                </div>
+            </div>
+
+            <div class="doc-row">
+                <div class="doc-info">
+                    <h4>Resource Guide</h4>
+                    <p>Navigation guide and resource index</p>
+                </div>
+                <div class="doc-links">
+                    <span class="doc-badge">5 min read</span>
+                    <a href="INDEX.md" class="view-link" onclick="viewMarkdown(event, 'INDEX.md')">View</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>1. Mark Attendance</h3>
+                <p>Track employee attendance with Present/Absent/Holiday status. Weekends (Saturday & Sunday) are automatically excluded.</p>
+                <a href="employees.html" class="card-link" target="_blank">Open System →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3>2. Calculate Salary</h3>
+                <p>System automatically calculates net pay based on absences. Only working day absences count towards deduction.</p>
+                <a href="QUICK_START.md" class="card-link" onclick="viewMarkdown(event, 'QUICK_START.md')">Learn Formula →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <h3>3. Generate Payslips</h3>
+                <p>Create professional payslips with complete salary breakdown. Print or download as Excel for records.</p>
+                <a href="README.md" class="card-link" onclick="viewMarkdown(event, 'README.md')">View Guide →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-file-excel"></i>
+                </div>
+                <h3>4. Export Data</h3>
+                <p>Export attendance, salary reports, and payslips to Excel. Professional formatting with auto-sized columns.</p>
+                <a href="QUICK_START.md" class="card-link" onclick="viewMarkdown(event, 'QUICK_START.md')">How to Export →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>5. Database Integration</h3>
+                <p>PostgreSQL schema included for production deployment. Easy backend integration with provided guide.</p>
+                <a href="IMPLEMENTATION.md" class="card-link" onclick="viewMarkdown(event, 'IMPLEMENTATION.md')">Setup DB →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>6. Analytics</h3>
+                <p>View statistics dashboard with total net pay, deductions, and absent days. Real-time metrics.</p>
+                <a href="README.md" class="card-link" onclick="viewMarkdown(event, 'README.md')">Learn More →</a>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p><strong>Salary Deduction & Payslip Management System v1.0</strong></p>
+            <p>Production Ready • Fully Documented • Backend Ready</p>
+            <p style="margin-top: 10px; font-size: 12px; opacity: 0.8;">April 2026</p>
+        </div>
+    </div>
+
+    <script>
+        function viewMarkdown(e, filename) {
+            e.preventDefault();
+            // Navigate to parent directory to access markdown files
+            // Files are located in /techminds/ not /techminds/public/
+            const url = '../' + filename;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Tech Minds It</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(220, 38, 38, 0.2);
+            width: 100%;
+            max-width: 420px;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            padding: 40px 35px;
+            text-align: center;
+        }
+
+        .login-header img {
+            height: 50px;
+            margin-bottom: 15px;
+        }
+
+        .login-header h2 {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .login-body {
+            padding: 35px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #dc2626;
+            background: white;
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 14px;
+            pointer-events: none;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:not(:placeholder-shown) ~ label {
+            top: 0;
+            font-size: 11px;
+            background: white;
+            padding: 0 5px;
+            color: #dc2626;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .help-text {
+            margin-top: -8px;
+            margin-bottom: 14px;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-link a:hover {
+            color: #dc2626;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <img src="techminds_logo.jpeg" alt="Tech Minds It Logo">
+            <h2>Employee Login</h2>
+            <p>Enter static access code to open the requested page</p>
+        </div>
+        
+        <div class="login-body">
+            <div id="errorMessage" class="error-message"></div>
+            
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <div class="form-group">
+                    <input type="text" id="adminKey" placeholder=" " required>
+                    <label>Access Code</label>
+                </div>
+                <p class="help-text">Demo code: EMPLOYEE123</p>
+                
+                <button type="submit" class="btn" id="loginBtn">Login</button>
+            </form>
+            
+            <div class="back-link">
+                <a href="index.html">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STATIC_ACCESS_CODE = 'EMPLOYEE123';
+        const AUTH_SESSION_KEY = 'techMindsItAuth';
+
+        function getSafeRedirectTarget() {
+            const params = new URLSearchParams(window.location.search);
+            const rawTarget = params.get('redirect') || 'admin.html';
+            const isSafePage = /^[a-zA-Z0-9_-]+\.html(?:#.*)?$/.test(rawTarget);
+            return isSafePage ? rawTarget : 'admin.html';
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+        }
+
+        function hideError() {
+            document.getElementById('errorMessage').classList.remove('show');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            hideError();
+            
+            const adminKey = document.getElementById('adminKey').value.trim();
+            const loginBtn = document.getElementById('loginBtn');
+            
+            if (!adminKey) {
+                showError('Please enter access code');
+                return false;
+            }
+            
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading-spinner"></span> Authenticating...';
+
+            if (adminKey !== STATIC_ACCESS_CODE) {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = 'Login';
+                showError('Invalid access code. Use the demo code shown below the field.');
+                return false;
+            }
+
+            sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+            sessionStorage.setItem('adminKey', adminKey);
+            window.location.href = getSafeRedirectTarget();
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
+
+
